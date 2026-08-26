@@ -7,6 +7,8 @@
 - 테스트 잔차(실제-예측)의 10%/90% 분위수를 '더 빠름/지연' 범위로 사용하기 위해 함께 저장한다.
 - 원본 데이터에 위경도/주소가 없어 실거리 계산은 불가능하므로, 고객주-판매자주 조합별 학습 데이터 평균 거리를
   자동 계산용 조회표로 저장한다 (조합이 없으면 고객주 평균 -> 판매자주 평균 -> 전체 평균 순으로 대체).
+- 회귀계수(변수별 영향력)를 표로 정리해 outputs/tables/final_model_coefficients.csv 에 저장하고,
+  Streamlit 대시보드 시각화를 위해 모델 파일에도 함께 담는다.
 - 학습된 파이프라인과 부가정보를 outputs/models/final_model.pkl 에 저장한다 (Streamlit 앱에서 로드).
 
 실행: python analysis/12_train_final_model.py
@@ -105,6 +107,28 @@ def main():
         "overall_mean": overall_distance_mean,
     }
 
+    # --- 회귀계수(변수별 영향력) 표 ---
+    feature_names = model.named_steps["preprocess"].get_feature_names_out()
+    coefs = model.named_steps["regressor"].coef_
+    intercept = float(model.named_steps["regressor"].intercept_)
+
+    def parse_feature(name):
+        if name.startswith("distance__") or name.startswith("num__"):
+            return name.split("__", 1)[1], "수치형", None
+        raw = name.removeprefix("cat__")
+        for col in CATEGORICAL_COLS:
+            if raw.startswith(col + "_"):
+                return col, "범주형", raw[len(col) + 1:]
+        return raw, "범주형", None
+
+    coef_rows = [(*parse_feature(n), float(c)) for n, c in zip(feature_names, coefs)]
+    coef_df = pd.DataFrame(coef_rows, columns=["변수", "유형", "범주(기준 대비)", "회귀계수"])
+    coef_df["abs_coef"] = coef_df["회귀계수"].abs()
+    coef_df = coef_df.sort_values("abs_coef", ascending=False).drop(columns="abs_coef").reset_index(drop=True)
+    coef_df.to_csv("outputs/tables/final_model_coefficients.csv", index=False, encoding="utf-8-sig")
+    print()
+    print(f"[회귀계수 표 저장] outputs/tables/final_model_coefficients.csv (절편 {intercept:.3f})")
+
     artifact = {
         "model": model,
         "feature_cols": feature_cols,
@@ -114,6 +138,8 @@ def main():
         "category_options": category_options,
         "numeric_ranges": numeric_ranges,
         "distance_lookup": distance_lookup,
+        "coefficients": coef_df,
+        "intercept": intercept,
     }
     joblib.dump(artifact, OUT_PATH)
     print()
