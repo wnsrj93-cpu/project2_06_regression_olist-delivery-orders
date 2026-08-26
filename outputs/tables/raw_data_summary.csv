@@ -1,0 +1,17 @@
+﻿column,dtype,n_missing,missing_pct,n_unique
+order_id,str,0,0.0,15000
+order_purchase_timestamp,str,0,0.0,15000
+delivery_days,float64,0,0.0,10715
+review_score,float64,105,0.7,9
+customer_state,str,0,0.0,27
+seller_state,str,0,0.0,20
+distance_km,float64,52,0.35,14687
+item_count,int64,0,0.0,12
+seller_count,int64,0,0.0,5
+total_price_brl,float64,0,0.0,2894
+total_freight_brl,float64,0,0.0,3723
+total_weight_kg,float64,2,0.01,1415
+total_volume_l,float64,2,0.01,2741
+primary_category,str,206,1.37,69
+purchase_weekday,str,0,0.0,7
+purchase_hour,int64,0,0.0,24

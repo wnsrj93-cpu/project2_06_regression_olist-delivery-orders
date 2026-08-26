@@ -1,0 +1,17 @@
+﻿column,dtype,role,reason
+order_id,str,식별자,주문 고유 식별자 — 식별자는 수치 예측변수로 사용하지 않음
+order_purchase_timestamp,str,제외,원문 타임스탬프 — purchase_weekday/purchase_hour로 이미 파생되어 중복
+delivery_days,float64,목표 변수,예측 대상(구매~배송완료 소요일수)
+review_score,float64,제외,배송 완료 이후(주문 이후)에 생성되는 정보 — 데이터 누출 방지를 위해 제외 (사용자 지정)
+customer_state,str,예측 변수,고객 거주 주 — 주문 시점에 이미 확정된 정보
+seller_state,str,예측 변수,판매자 소재 주 — 주문 시점에 이미 확정된 정보
+distance_km,float64,예측 변수,배송 거리 — 주문 시점에 산출 가능
+item_count,int64,예측 변수,주문 상품 개수
+seller_count,int64,예측 변수,주문 관여 판매자 수
+total_price_brl,float64,예측 변수,주문 총 상품가격
+total_freight_brl,float64,예측 변수,"주문 총 배송비 — 결제 시점에 확정, 배송완료 이전 정보"
+total_weight_kg,float64,예측 변수,주문 총 상품 무게
+total_volume_l,float64,예측 변수,주문 총 상품 부피
+primary_category,str,예측 변수,주문 대표 상품 카테고리
+purchase_weekday,str,예측 변수,구매 요일
+purchase_hour,int64,예측 변수,구매 시각

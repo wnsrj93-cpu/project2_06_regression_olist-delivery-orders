@@ -1,0 +1,17 @@
+﻿column,dtype,description
+order_id,str,주문 고유 식별자
+order_purchase_timestamp,str,주문(구매) 발생 일시
+delivery_days,float64,구매~배송완료까지 소요일수
+review_score,float64,리뷰 평점(1~5)
+customer_state,str,고객 거주 주(state) 코드
+seller_state,str,판매자 소재 주(state) 코드
+distance_km,float64,판매자-고객 간 배송 거리(km)
+item_count,int64,주문에 포함된 상품 개수
+seller_count,int64,주문에 관여된 판매자 수
+total_price_brl,float64,주문 총 상품가격(BRL)
+total_freight_brl,float64,주문 총 배송비(BRL)
+total_weight_kg,float64,주문 총 상품 무게(kg)
+total_volume_l,float64,주문 총 상품 부피(L)
+primary_category,str,주문의 대표(주요) 상품 카테고리
+purchase_weekday,str,구매 요일
+purchase_hour,int64,구매 시각(0~23시)
